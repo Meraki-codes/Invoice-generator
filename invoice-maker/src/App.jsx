@@ -10,10 +10,14 @@ function App() {
     items: [],
   });
 
+  function addItem(newItem) {
+    setInvoice({ ...invoice, items: [...invoice.items, newItem] });
+  }
+  console.log(invoice.items);
   return (
     <>
       <h1>Invoice Maker</h1>
-      <ItemForm />
+      <ItemForm addItem={addItem} />
     </>
   );
 }
