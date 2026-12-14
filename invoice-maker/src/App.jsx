@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ItemForm } from "./ItemForm";
+import { InvoicePreview } from "./InvoicePreview";
 import "./App.css";
 
 function App() {
@@ -53,7 +54,7 @@ function App() {
       <ItemForm addItem={addItem} />
 
       {invoice.items.map((item) => (
-        <div key={item.id}>
+        <div className="item-row" key={item.id}>
           <span>{item.description}</span>
           <span>{item.quantity}</span>
           <span>{item.price}</span>
@@ -61,7 +62,7 @@ function App() {
         </div>
       ))}
 
-      <h2>Total: {total}</h2>
+      <InvoicePreview invoice={invoice} total={total} />
     </>
   );
 }
