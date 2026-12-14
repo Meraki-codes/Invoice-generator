@@ -28,6 +28,28 @@ function App() {
   return (
     <>
       <h1>Invoice Maker</h1>
+      <input
+        value={invoice.businessName}
+        placeholder="Enter your business name"
+        onChange={(event) => {
+          setInvoice({ ...invoice, businessName: event.target.value });
+        }}
+      />
+      <input
+        value={invoice.customerName}
+        placeholder="Enter your customer's name"
+        onChange={(event) => {
+          setInvoice({ ...invoice, customerName: event.target.value });
+        }}
+      />
+      <input
+        type="date"
+        value={invoice.date}
+        onChange={(event) => {
+          setInvoice({ ...invoice, date: event.target.value });
+        }}
+      />
+
       <ItemForm addItem={addItem} />
 
       {invoice.items.map((item) => (
