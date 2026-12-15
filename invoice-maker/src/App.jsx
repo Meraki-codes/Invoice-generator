@@ -1,15 +1,24 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ItemForm } from "./ItemForm";
 import { InvoicePreview } from "./InvoicePreview/InvoicePreview";
 import "./App.css";
 
 function App() {
-  const [invoice, setInvoice] = useState({
-    businessName: "",
-    customerName: "",
-    date: "",
-    items: [],
+  const [invoice, setInvoice] = useState(() => {
+    const saved = localStorage.getItem("invoice");
+    return saved
+      ? JSON.parse(saved)
+      : {
+          businessName: "",
+          customerName: "",
+          date: "",
+          items: [],
+        };
   });
+
+  useEffect(() => {
+    localStorage.setItem("invoice", JSON.stringify(invoice));
+  }, [invoice]);
 
   function addItem(newItem) {
     setInvoice({ ...invoice, items: [...invoice.items, newItem] });
@@ -28,9 +37,9 @@ function App() {
 
   return (
     <div className="container">
-      <h1>Invoice Maker</h1>
+      <h1 className="no-print">Invoice Maker</h1>
       <div className="card-container">
-        <div className="form">
+        <div className="form no-print">
           <input
             value={invoice.businessName}
             placeholder="Enter your business name"
@@ -70,7 +79,12 @@ function App() {
           ))}
         </div>
 
-        <InvoicePreview invoice={invoice} total={total} />
+        <div className="preview-side">
+          <InvoicePreview invoice={invoice} total={total} />
+          <button className="no-print" onClick={() => window.print()}>
+            Print Invoice
+          </button>
+        </div>
       </div>
     </div>
   );
