@@ -6,6 +6,15 @@ export function ItemForm({ addItem }) {
   const [price, setPrice] = useState("");
 
   function handleAdd() {
+    if (
+      description.trim() === "" ||
+      Number(quantity) <= 0 ||
+      Number(price) <= 0 ||
+      isNaN(Number(quantity)) ||
+      isNaN(Number(price))
+    ) {
+      return;
+    }
     addItem({
       id: crypto.randomUUID(),
       description: description,

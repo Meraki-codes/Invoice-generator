@@ -1,0 +1,15 @@
+.invoice {
+  background-color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.invoice .item-row {
+  max-width: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  place-items: center;
+}
